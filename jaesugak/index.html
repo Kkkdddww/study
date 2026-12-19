@@ -119,6 +119,7 @@ const UNIS=[
  {id:'dgu',n:'동굴대',h:'필동'},{id:'inh',n:'인화대',h:'인천 용현동'},{id:'aju',n:'아쭈대',h:'수원 원천동'},{id:'ssu',n:'숭슬대',h:'상도동'},
  {id:'pnu',n:'부샨대',h:'장전동 · 지거국'},{id:'kwu',n:'광윤대',h:'월계동'},{id:'knu',n:'경븍대',h:'대구 · 지거국'},{id:'kmu',n:'궁민대',h:'정릉'},
  {id:'sju',n:'세존대',h:'군자동'},{id:'dku',n:'딴국대',h:'죽전'},{id:'cnu',n:'충냠대',h:'대전 · 지거국'},{id:'mju',n:'멍지대',h:'남가좌동'},
+ {id:'gcu',n:'각천대',h:'성남 복정동'},{id:'jnu',n:'전냠대',h:'광주 · 지거국'},{id:'hsu',n:'한셩대',h:'삼선동'},{id:'swu',n:'수언대',h:'화성 와우리'},
  {id:'med',n:'지방 의대',h:'어딘가의 의예과'},{id:'loc',n:'어딘가 사립대',h:'셔틀버스 40분'},{id:'col',n:'취업은 되는 전문대',h:'취업률 1위 현수막'}
 ];
 const UMAP=Object.fromEntries(UNIS.map(u=>[u.id,u]));
@@ -132,7 +133,8 @@ const TRACKROWS=[
  ['ssu',82.7,83.6,2.21,null,'다','나','est'],['pnu',82.4,83.3,2.1,'2합6','가','나','est'],['kwu',81.4,82.3,2.4,null,'다','가','est'],
  ['knu',81.4,82.3,2.4,null,'나','가','est'],['kmu',80.6,81.5,2.4,null,'다','나','est'],['sju',80.4,81.3,2.6,null,'가','다','est'],
  ['dku',79.4,80.3,2.5,null,'다','나','est'],['cnu',77.4,78.3,2.9,null,'가','나','est'],['mju',76.4,77.3,2.9,null,'다','가','est'],
- ['loc',62,62,4.5,null,'다','다','est'],['col',40,40,6.0,null,'다','다','est']
+ ['gcu',79.0,80.0,2.7,null,'가','다','est'],['jnu',76.0,77.0,3.1,null,'가','나','est'],['hsu',74.0,74.5,3.5,null,'다','다','est'],
+ ['swu',68.0,68.5,4.1,null,'나','다','est'],['loc',60,60,4.8,null,'다','다','est'],['col',40,40,6.0,null,'다','다','est']
 ];
 // 대표 학과 (정시 전용): [대학, 학과, 계열, 정시컷, 군, 출처, 의약]
 const DEPTROWS=[
@@ -155,14 +157,14 @@ for(const [u,d,tr,j,gun,src,med] of DEPTROWS)UNITS.push({id:u+':'+d,u,d,tr,j,g:n
 UNITS.sort((a,b)=>b.j-a.j);
 const UN=Object.fromEntries(UNITS.map(x=>[x.id,x]));
 const SNU_HAK=1.45;
-const INSEOUL=new Set(['snu','yon','skk','kor','sgu','hyu','uos','cau','khu','huf','kku','hik','dgu','ssu','kwu','kmu','sju']);
+const INSEOUL=new Set(['snu','yon','skk','kor','sgu','hyu','uos','cau','khu','huf','kku','hik','dgu','ssu','kwu','kmu','sju','mju','hsu']);
 
 /* ================= 캐릭터 ================= */
 const ORIG=[
- {id:'gen',n:'평범한 일반고',d:'내신은 해볼 만하다. 학원가는 버스로 40분.',mean:41,sd:13,bon:{mind:6},money:70,sb:20},
- {id:'dc',n:'대치동 일반고',d:'학원가 도보 3분. 반 평균이 모의고사 2등급이라 내신은 지옥.',mean:50,sd:11,bon:{math:4,tam:3},money:130,sb:20},
- {id:'jas',n:'전국단위 자사고',d:'기숙사, 면학 분위기, 3등급이 반 중간. 생기부 프로그램이 빵빵하다.',mean:52,sd:10,bon:{kor:3,eng:3},money:100,sb:32},
- {id:'fl',n:'외국어고',d:'영어는 공기처럼 흔하고, 수학은 공기처럼 희박하다.',mean:51,sd:10,bon:{eng:8,kor:3,math:-4},money:100,sb:30},
+ {id:'gen',n:'평범한 일반고',d:'내신은 해볼 만하다. 학원가는 버스로 40분.',mean:36,sd:10,bon:{mind:6},money:70,sb:28},
+ {id:'dc',n:'대치동 일반고',d:'학원가 도보 3분. 반 평균이 모의고사 2등급이라 내신은 지옥.',mean:45,sd:9,bon:{math:4,tam:3},money:130,sb:28},
+ {id:'jas',n:'전국단위 자사고',d:'기숙사, 면학 분위기, 3등급이 반 중간. 생기부 프로그램이 빵빵하다.',mean:46,sd:9,bon:{kor:3,eng:3},money:100,sb:38},
+ {id:'fl',n:'외국어고',d:'영어는 공기처럼 흔하고, 수학은 공기처럼 희박하다.',mean:45,sd:9,bon:{eng:8,kor:3,math:-4},money:100,sb:36},
  {id:'ged',n:'자퇴 후 검정고시',d:'내신이 없다. 즉, 정시 외길. 시간은 남아돈다 (성장 +10%).',mean:null,bon:{mind:-6},money:60,sb:0}
 ];
 const OMAP=Object.fromEntries(ORIG.map(o=>[o.id,o]));
@@ -497,7 +499,7 @@ function isVac(s){return s.yr<=3?(s.q===1||s.q===3):s.q===1}
 function turnNo(s){return s.yr<=3?(s.yr-1)*4+s.q:11+(s.yr-4)*3+s.q}
 function dday(s){const m=s.yr<=3?(3-s.yr)*12+[8,5,3,0][s.q]:[8,4,1][s.q];return m<=0?'수능 직후':`수능까지 ${m}개월`}
 function natMean(s){return s.yr<=3?58-(3-s.yr)*7-(2-Math.min(s.q,2))*1.6:58}
-const refStat=s=>natMean(s)-4;
+const refStat=s=>natMean(s)-8;
 const atm=()=>AMAP[S.atm]||{},tch=()=>TMAP[S.tch]||{};
 
 /* ================= 새 게임 ================= */
@@ -553,9 +555,9 @@ function beginTurn(){
 function nextCard(){if(S.queue.length){S.cur=S.queue.shift();S.screen='card'}else endTurn();render()}
 function optProb(o,i){
  const [,base,st]=o;
- const ref=st==='hp'||st==='mind'?50:refStat(S);
+ const ref=st==='hp'||st==='mind'?45:refStat(S);
  const bonus=(atm().kind?.[i]||0)+(tch().kind?.[i]||0);
- return clamp(Math.round(base+(S.st[st]-ref)*.8+bonus),10,95);
+ return clamp(Math.round(base+(S.st[st]-ref)*.8+bonus),15,95);
 }
 const mult=p=>(p<=35?1.6:p<=50?1.3:p<=70?1:.8)*(tch().bonus||1);
 function multTag(p){return p<=35?['인생역전','red']:p<=50?['모험','orange']:p<=70?null:['무난','green']}
@@ -604,7 +606,7 @@ function growth(){
  const drain=isVac(S)?0:-3;
  S.st.hp=clamp(S.st.hp+r.hp+drain,0,100);
  S.st.mind=clamp(S.st.mind+r.mind+drain+(atm().mind||0)+(tch().mind||0),0,100);
- if(S.yr<=3&&S.orig!=='ged')S.sb=clamp(S.sb+(tch().sb||0),0,100);
+ if(S.yr<=3&&S.orig!=='ged')S.sb=clamp(S.sb+(tch().sb||0)+(S.q===0||S.q===2?2:0),0,100);
  S.money=Math.max(0,S.money+r.money);
  if(S.yr<=3&&S.q===3)S.money+=20;
  return d;
@@ -624,9 +626,9 @@ function mock(label){
 }
 function naesinSem(){
  const o=OMAP[S.orig];if(o.mean==null)return null;
- const mean=o.mean+turnNo(S)*1.6+(atm().nae||0);
+ const mean=o.mean+turnNo(S)*1.15+(atm().nae||0);
  const r={label:`${yrName(S.yr)} ${qName(S)}`};let sum=0;
- for(const [k] of SUBS){const s=S.st[k]+gauss()*5+(S.nb||0);r[k]=grade(100*ncdf((s-mean)/o.sd),false);sum+=r[k]}
+ for(const [k] of SUBS){const s=S.st[k]+gauss()*4+(S.nb||0);r[k]=grade(100*ncdf((s-mean)/o.sd),false);sum+=r[k]}
  r.avg=Math.round(sum/4*100)/100;S.naesin.push(r);return r;
 }
 function naesinAvg(){if(!S.naesin.length)return null;return Math.round(S.naesin.reduce((a,b)=>a+b.avg,0)/S.naesin.length*100)/100}
@@ -786,7 +788,7 @@ V.card=()=>{
  return `${head()}<main><div class="pop"><div class="hero" style="padding-top:12px"><div class="kick">사건</div><h2 style="margin:6px 0 8px;font-size:26px">${c.t}</h2><p class="ink2">${c.d}</p></div>
  ${S.pity?`<div class="note">요즘 운이 없었어요. 이번 판정엔 보이지 않는 보정이 붙어 있어요.</div>`:''}
  ${c.o.map((o,i)=>{const p=optProb(o,i);const mt=multTag(p);const okE=scaled(o[3],p);
-  const ref=o[2]==='hp'||o[2]==='mind'?50:Math.round(refStat(S));const v=Math.round(S.st[o[2]]);
+  const ref=o[2]==='hp'||o[2]==='mind'?45:Math.round(refStat(S));const v=Math.round(S.st[o[2]]);
   const bonus=(atm().kind?.[i]||0)+(tch().kind?.[i]||0);
   return `<button class="row-btn" style="align-items:flex-start;padding:16px" data-act="choose" data-i="${i}"><span class="kind k${i}">${KIND[i]}</span><div class="m"><div class="t">${o[0]}</div>
   <div class="eff"><span class="up">성공</span> ${effText(okE)} ${mt?`<span class="pill ${mt[1]}">${mt[0]}</span>`:''}</div><div class="eff"><span class="down">실패</span> ${effText(o[4])}</div>
